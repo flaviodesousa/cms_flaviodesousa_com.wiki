@@ -1,6 +1,16 @@
 # Deployment Guide #
 
+Concatenate certificate chains
+
+    cat flaviodesousa-com-ssl.crt-orig sub.class1.server.ca.pem ca.pem > flaviodesousa-com-ssl.crt
+    nginx -t # test the setup
+    nginx -s reload
+
 - Python 2.7
+
+## Production Environment ##
+
+Whatever...
 
 Development Environment
 =======================
