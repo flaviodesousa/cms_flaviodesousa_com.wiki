@@ -59,7 +59,7 @@ Concatenate certificate chains
 ### Additional requirements for production
 
 - Python 2.7 (with dev: `apt-get install python-dev`)
-- `pip install --upgrade uwsgi` (note: do not use apt for uwsgi!)
+- `pip install --upgrade uwsgi` followed by `apt-get install uwsgi` (pip version includes proper plugins)
 
 References
 ----------
