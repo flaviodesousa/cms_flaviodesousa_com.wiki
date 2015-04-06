@@ -60,6 +60,10 @@ Finally install the requirements
 
 - `pip install -r requirements/project.txt`
 
+### Additional requirements for production
+
+- `pip install --upgrade uwsgi`
+
 References
 ----------
 
