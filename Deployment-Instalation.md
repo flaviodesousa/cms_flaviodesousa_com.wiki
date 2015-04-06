@@ -1,17 +1,5 @@
 # Deployment Guide #
 
-Concatenate certificate chains
-
-    cat flaviodesousa-com-ssl.crt-orig sub.class1.server.ca.pem ca.pem > flaviodesousa-com-ssl.crt
-    nginx -t # test the setup
-    nginx -s reload
-
-- Python 2.7
-
-## Production Environment ##
-
-Whatever...
-
 Development Environment
 =======================
 
@@ -60,8 +48,17 @@ Finally install the requirements
 
 - `pip install -r requirements/project.txt`
 
+## Production Environment ##
+
+Concatenate certificate chains
+
+    cat flaviodesousa-com-ssl.crt-orig sub.class1.server.ca.pem ca.pem > flaviodesousa-com-ssl.crt
+    nginx -t # test the setup
+    nginx -s reload
+
 ### Additional requirements for production
 
+- Python 2.7 (with dev: `apt-get install python-dev`)
 - `pip install --upgrade uwsgi`
 
 References
