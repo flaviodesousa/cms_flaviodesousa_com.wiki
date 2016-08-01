@@ -3,11 +3,11 @@
     git pull
     source /var/www/.virtualenv/flaviodesousa/bin/activate
     pip install --upgrade -r requirements/project.txt
-    grep 'env *= *CMS' /etc/uwsgi/apps-available/flaviodesousa.ini
+    grep 'env *= *CMS' /etc/uwsgi/apps-available/flaviodesousa-uwsgi.ini |
+        sed -re 's/env *= (.*)=(.*)/export \1="\2"/g'
     # the two lines below come from the lines above
-    CMS_DJANGO_SECRET_KEY='xxx...xxx'
-    CMS_FLAVIODESOUSA_ADMIN_URL='xxx...xxx'
-    export CMS_FLAVIODESOUSA_ADMIN_URL CMS_DJANGO_SECRET_KEY
+    export CMS_DJANGO_SECRET_KEY="xxx...xxx"
+    export CMS_FLAVIODESOUSA_ADMIN_URL="xxx...xxx"
     ./manage.py validate
     ./manage.py migrate
     ./manage.py syncdb
