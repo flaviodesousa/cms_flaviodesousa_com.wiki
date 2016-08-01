@@ -1,7 +1,7 @@
 # Hand script for upgrading production #
 
     git pull
-    source /var/python/env/flaviodesousa/bin/activate
+    source /var/www/.virtualenv/flaviodesousa/bin/activate
     pip install --upgrade -r requirements/project.txt
     grep 'env *= *CMS' /etc/uwsgi/apps-available/flaviodesousa.ini
     # the two lines below come from the lines above
@@ -11,4 +11,5 @@
     ./manage.py validate
     ./manage.py migrate
     ./manage.py syncdb
+    ./manage.py collectstatic
     touch uwsgi_reload
